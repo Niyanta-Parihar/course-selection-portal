@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Selection Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">&#9670;</span>
+        <span class="logo-text">AcademiaHub</span>
+      </div>
+      <nav class="navbar">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#courses" class="nav-link">Courses</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Welcome, Scholar</p>
+      <h1 class="hero-title">Course<br /><em>Selection</em><br />Portal</h1>
+      <p class="hero-sub">Browse our curated catalogue and enroll in the course that shapes your future.</p>
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+    </div>
+    <div class="hero-deco">
+      <div class="deco-ring ring-1"></div>
+      <div class="deco-ring ring-2"></div>
+      <div class="deco-ring ring-3"></div>
+    </div>
+  </section>
+
+  <div class="selected-banner" id="selectedBanner" style="display:none;">
+    <div class="banner-inner">
+      <span class="banner-label">&#10003; Enrolled In</span>
+      <span class="banner-course" id="bannerCourseName"></span>
+      <button class="banner-close" id="bannerClose" title="Dismiss">&#10005;</button>
+    </div>
+  </div>
+
+  <section class="courses-section" id="courses">
+    <div class="section-header">
+      <p class="section-eyebrow">Our Catalogue</p>
+      <h2 class="section-title">Available Courses</h2>
+    </div>
+
+    <div class="courses-grid" id="coursesGrid">
+
+      <article class="course-card" data-code="CS101">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="course-code">CS101</span>
+            <span class="course-badge">Computer Science</span>
+          </div>
+          <h3 class="course-name">Introduction to Programming</h3>
+          <p class="course-desc">Master the fundamentals of programming using Python. Covers variables, loops, functions, and object-oriented concepts for beginners.</p>
+          <div class="course-meta">
+            <span class="meta-item">&#128100; Dr. Renu Sharma</span>
+            <span class="meta-item">&#128337; 12 Weeks</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-select" data-course="Introduction to Programming" data-code="CS101">Select Course</button>
+        </div>
+      </article>
+
+      <article class="course-card" data-code="DS202">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="course-code">DS202</span>
+            <span class="course-badge">Data Science</span>
+          </div>
+          <h3 class="course-name">Data Analysis & Visualization</h3>
+          <p class="course-desc">Explore data using Pandas, NumPy, and Matplotlib. Learn to clean datasets, spot trends, and build compelling visual stories from raw data.</p>
+          <div class="course-meta">
+            <span class="meta-item">&#128100; Prof. Anjali Mehta</span>
+            <span class="meta-item">&#128337; 10 Weeks</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-select" data-course="Data Analysis & Visualization" data-code="DS202">Select Course</button>
+        </div>
+      </article>
+
+      <article class="course-card" data-code="WD303">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="course-code">WD303</span>
+            <span class="course-badge">Web Development</span>
+          </div>
+          <h3 class="course-name">Full-Stack Web Development</h3>
+          <p class="course-desc">Build modern web applications from scratch using HTML, CSS, JavaScript, Node.js, and React. Includes deployment and database integration.</p>
+          <div class="course-meta">
+            <span class="meta-item">&#128100; Ms. Raya Kapoor</span>
+            <span class="meta-item">&#128337; 16 Weeks</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-select" data-course="Full-Stack Web Development" data-code="WD303">Select Course</button>
+        </div>
+      </article>
+
+      <article class="course-card" data-code="AI404">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="course-code">AI404</span>
+            <span class="course-badge">Artificial Intelligence</span>
+          </div>
+          <h3 class="course-name">Machine Learning Essentials</h3>
+          <p class="course-desc">Understand supervised and unsupervised learning, neural networks, and model evaluation. Build real ML models using scikit-learn and TensorFlow.</p>
+          <div class="course-meta">
+            <span class="meta-item">&#128100; Dr. Kabir Nair</span>
+            <span class="meta-item">&#128337; 14 Weeks</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-select" data-course="Machine Learning Essentials" data-code="AI404">Select Course</button>
+        </div>
+      </article>
+
+      <article class="course-card" data-code="CY505">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="course-code">CY505</span>
+            <span class="course-badge">Cybersecurity</span>
+          </div>
+          <h3 class="course-name">Ethical Hacking & Network Security</h3>
+          <p class="course-desc">Learn penetration testing, vulnerability assessment, and security protocols. Gain hands-on experience in defending digital infrastructure.</p>
+          <div class="course-meta">
+            <span class="meta-item">&#128100; Mr. Anand Verma</span>
+            <span class="meta-item">&#128337; 12 Weeks</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-select" data-course="Ethical Hacking & Network Security" data-code="CY505">Select Course</button>
+        </div>
+      </article>
+
+      <article class="course-card" data-code="UX606">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="course-code">UX606</span>
+            <span class="course-badge">Design</span>
+          </div>
+          <h3 class="course-name">UI/UX Design Fundamentals</h3>
+          <p class="course-desc">Design user-centric interfaces with Figma. Study wireframing, prototyping, usability testing, and the psychology behind great user experiences.</p>
+          <div class="course-meta">
+            <span class="meta-item">&#128100; Dr. Neha Joshi</span>
+            <span class="meta-item">&#128337; 8 Weeks</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-select" data-course="UI/UX Design Fundamentals" data-code="UX606">Select Course</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="selected-section" id="selectedSection" style="display:none;">
+    <div class="selected-card">
+      <div class="selected-icon">&#127891;</div>
+      <p class="selected-label">You Have Enrolled In</p>
+      <h2 class="selected-course-title" id="selectedCourseTitle"></h2>
+      <p class="selected-course-code" id="selectedCourseCode"></p>
+      <button class="btn-clear" id="clearBtn">Clear Selection</button>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <p class="section-eyebrow">Who We Are</p>
+        <h2 class="section-title">About AcademiaHub</h2>
+        <p>AcademiaHub is a student-first learning platform committed to providing world-class education in technology, design, and data science. Our instructors are industry veterans who bring real-world expertise into every classroom.</p>
+        <p>We believe learning should be accessible, engaging, and transformative. Enroll today and begin your journey.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item"><span class="stat-num">50+</span><span class="stat-label">Courses</span></div>
+        <div class="stat-item"><span class="stat-num">12K</span><span class="stat-label">Students</span></div>
+        <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Satisfaction</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-item">&#128205; 14 Knowledge Lane, New Delhi, India</div>
+      <div class="contact-item">&#128231; admissions@academiahub.edu</div>
+      <div class="contact-item">&#128222; +91 98765 4XXXX</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">&#9670;</span> AcademiaHub
+      </div>
+      <p class="footer-copy">&copy; 2025 AcademiaHub College of Technology. All rights reserved.</p>
+      <p class="footer-tagline">Empowering Minds. Shaping Futures.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
